@@ -84,7 +84,7 @@ Now, when creating a new project, the left pane renders the color red. We can cl
 ### Step 4: Implement synchronization and save functionality
 To enable synchronization with stamps, as well as saving/opening projects, we need to add a `useImperativeHandle` hook inside our component and override the following handles: `getState`, `setState`, and `getMetadata`.
 
-`getMetadata()` is called whenever the app needs to capture a snapshot of the project e.g. upon saving. Since our media is simply a JSON object that describes the color being displayed, we can simply pass that to the `src` prop of return value.
+`getMetadata()` is called whenever the app needs to capture a snapshot of the project e.g. upon saving. Since our media is simply a JSON object that describes the color being displayed, we can simply overwrite the `src` prop.
 
 ```javascript
 // BackgroundColor.js
