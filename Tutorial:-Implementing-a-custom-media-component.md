@@ -5,8 +5,6 @@ As you take notes, stamps will appear describing the color being displayed. Clic
 ### Step 1: Create an empty media component
 Navigate to `/src/components/MediaRenderer/media` and create a folder inside of which we will store all the code related to our media component. In this case we will create a folder called `BackgroundColor` and inside it, a file called `BackgroundColor.jsx`.
 
-*All media components **must** implement `forwardRef` to work.*
-
 ```javascript
 // BackgroundColor.js
 import { forwardRef } from "react"
@@ -17,10 +15,10 @@ const BackgroundColor = forwardRef((props, ref) => {
 
 export default BackgroundColor
 ```
-### Step 2: Integrate your media component into the application
+### Step 2: Integrate our media component into the application
 To render our newly created component in the app, we must define it in `/src/components/MediaRenderer/config.jsx`.
 
-Create an object inside the `myMediaComponents` array that defines our component using the following properties.
+We create an object inside the `myMediaComponents` array that defines our component using the following properties.
 
 ```javascript
 // config.js
@@ -35,11 +33,10 @@ export const myMediaComponents = [
 	},
 ]
 ```
- ***Note**: We use `lucide-react` for icons. Make sure to set the `size` property to `16`.*
 
-Now you should be able to see our component's shortcut button in the navigation menu. Clicking it renders an empty left pane, as expected.
+Now we should be able to see our component's shortcut button in the navigation menu. Clicking it renders an empty left pane, as expected.
 
-### Step 3: Implement functionality of our media component
+### Step 3: Implement the functionality of our media component
 We will define an array of 3 colors to choose from -- red, blue and green. Initially, the background color of the component will be set to the first color in the list i.e. red.
 
 To allow the user to change colors, we implement a toolbar button which when clicked will pick the next available color in the array.
@@ -80,12 +77,14 @@ const BackgroundColor = forwardRef((props, ref) => {
 
 export default BackgrounColor
 ```
-***Note**:  It is recommended to use`Toolbar` and `MediaToolbarButton` since they already conform to the design language of the app, however you are free to create your own components. We use ShadCN and TailwindCSS.*
+***Note**:  It is recommended to use `Toolbar` and `MediaToolbarButton` components since they already conform to the design language of the app, however you are free to build your own components. We use ShadCN and TailwindCSS.*
 
 Now, when creating a new project, the left pane renders the color red. We can click the toolbar button to switch colors.
 
 ### Step 4: Implement synchronization and save functionality
-To enable synchronization with stamps, as well as saving/opening projects, we need to add a `useImperativeHandle` hook inside our component and override the following handles.
+To enable synchronization with stamps, as well as saving/opening projects, we need to add a `useImperativeHandle` hook inside our component and override the following handles: `getState`, `setState`, and `getMetadata`.
+
+`getMetadata()` is called whenever the app needs to capture a snapshot of the project e.g. upon saving. Since our media is simply a JSON object that describes the color being displayed, we can simply pass that to the `src` prop of return value.
 
 ```javascript
 // BackgroundColor.js
@@ -107,18 +106,16 @@ To enable synchronization with stamps, as well as saving/opening projects, we ne
         // return metadata with the src as the color being displayed
         return {
           ...props,
-          src: JSON.stringify(colors[colorsIndex])
+          src: colors[colorsIndex]
         }
       }
     }
   }, [colorsIndex])
 ```
 
-***Note**: If the media to be saved is a simple string like a URL, it is best to overwrite the `src` property in the return value of `getMetadata()`. Otherwise, if the media is an actual buffer, such as audio or video, then we want to return the buffer from `getMedia()`. In any case, you may **only use one or the other techniques, but never both**.*
+It is now possible to save a project, but we still need to handle opening a saved project.
 
-It is now possible to save a project, but we still need to handle the opening of a saved project.
-
-Remember that the `props` object passed to the component contains metadata about the project. We can identify whether it is an existing project by checking that the `title` prop exists. If so, we can use a `useEffect` hook to set the initial background color to the value stored in the `src` prop.
+Remember that when our component mounts, the `props` object passed to the component contains metadata about the saved project. We can identify whether it is an existing project by checking that the `title` prop exists. Within a `useEffect` hook, we set the background color to the value defined by the `src` prop.
 
 ```javascript
 // BackgroundColor.js
