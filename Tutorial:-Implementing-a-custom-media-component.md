@@ -10,7 +10,7 @@ Navigate to `/src/components/MediaRenderer/media` and create a folder inside of 
 import { forwardRef } from "react"
 
 const BackgroundColor = forwardRef((props, ref) => {
-	return null
+  return null
 }
 
 export default BackgroundColor
@@ -25,12 +25,12 @@ We create an object inside the `myMediaComponents` array that defines our compon
 import { Palette } from "lucide-react"
 
 export const myMediaComponents = [
-	{
-		label: "Background Color",
-		icon: <Palette size={16} />,
-		type: "backgroundColor",
-		path: "./BackgroundColor/BackgroundColor",
-	},
+  {
+    label: "Background Color",
+    icon: <Palette size={16} />,
+    type: "backgroundColor",
+    path: "./BackgroundColor/BackgroundColor",
+  },
 ]
 ```
 
@@ -113,17 +113,15 @@ To enable synchronization with stamps, as well as saving/opening projects, we ne
   }, [colorsIndex])
 ```
 
-It is now possible to save a project, but we still need to handle opening a saved project.
-
-Remember that when our component mounts, the `props` object passed to the component contains metadata about the saved project. We can identify whether it is an existing project by checking that the `title` prop exists. Within a `useEffect` hook, we set the background color to the value defined by the `src` prop.
+It is now possible to save a project, but we still need to handle opening a saved project. We can identify whether it is an existing project by checking that the `title` prop exists. Within a `useEffect` hook, we set the background color to the value defined by the `src` prop.
 
 ```javascript
 // BackgroundColor.js
 useEffect(() => {
-	if (props.title) {
-		const savedColor = JSON.parse(props.src)
-		const index = colors.findIndex(elem => elem.value === savedColor?.value)
-		setColorsIndex(index)
-	}
+  if (props.title) {
+    const savedColor = JSON.parse(props.src)
+    const index = colors.findIndex(elem => elem.value === savedColor?.value)
+    setColorsIndex(index)
+  }
 }, [props.title, props.src])
 ```
