@@ -125,7 +125,7 @@ Remember that the `props` object passed to the component contains metadata about
 useEffect(() => {
 	if (props.title) {
 		const savedColor = JSON.parse(props.src)
-		const index = colors.find(elem => elem.value === savedColor?.value)
+		const index = colors.findIndex(elem => elem.value === savedColor?.value)
 		setColorsIndex(index)
 	}
 }, [props.title, props.src])
