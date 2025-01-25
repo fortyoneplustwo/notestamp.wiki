@@ -29,12 +29,12 @@ We give you complete control over how to handle these scenarios.
 
 Below is a breakdown of the `props` object.
 
-| Prop | Description | Type | Read only |
-| ----- | -------------- | ------- | ------- |
-| `type` | The unique ID of the media component. | `string` | Yes |
-| `label` | The name of the media component as it appears to the user. | `string` | Yes |
-| `title` | The title of the project being opened. If a new project is being created, this value is an empty string. | `string` | Yes |
-| `src` | The source from which to obtain the media related to the project. For example, if a Youtube project is being opened, then `src` will be the link to a Youtube video. For new projects, this value is an empty string. | `string` | No |
-| `mimetype` | The MIME of the media related the project. For example, when opening a PDF project, the `mimetype` will be `appliction/pdf`. For new projects, the value is an empty string. | `string` | No |
+| Prop | Description | Type |
+| ----- | -------------- | ------- |
+| `type` | The unique ID of the media component. | `string` |
+| `label` | The name of the media component as it appears to the user. | `string` |
+| `title` | The title of the project being opened. If a new project is being created, this value is an empty string. | `string` |
+| `src` | The source from which to obtain the media related to the project. For example, if a Youtube project is being opened, then `src` will be the link to a Youtube video. For new projects, this value is an empty string. | `string` |
+| `mimetype` | The MIME of the media related the project. For example, when opening a PDF project, the `mimetype` will be `appliction/pdf`. For new projects, the value is an empty string. | `string` |
 
 ***Note**: A good way to differentiate between the two scenarios is by checking whether the `title` prop is empty.*
