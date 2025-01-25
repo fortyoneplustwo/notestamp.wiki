@@ -21,9 +21,11 @@ useImperativeHandle(ref, () => {
 This handle is executed when the user presses `<Enter>` within the text editor which means that a stamp is about to be inserted. This function should return the data to be held by the stamp.
 
 **Parameters**
+
 `dateStampRequested`:  A `Date` object that represents the date/time at which the user pressed `<Enter>`.
 
 **Return value**
+
 `{ label, value }`:  An object with two properties, `label` and `value` representing the state held by the stamp. 
 
 - `value` is the precise state of the media component and can be of any type e.g. in the case of a Youtube Player component, the current playback time in milliseconds.
@@ -33,8 +35,10 @@ This handle is executed when the user presses `<Enter>` within the text editor w
 This handle is executed when the user clicks a stamp within the text editor. In principle, this function should change the state of the media component to match that of the stamp which was clicked.
 
 **Parameters**
+
 `newState`: This is the `value` property held by the stamp. 
 
 **Return value**
+
 None
 
