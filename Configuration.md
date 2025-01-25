@@ -24,7 +24,7 @@ export const myMediaComponents = [
 	{
 		type: "vimeo",
 		label: "Vimeo Player",
-		path: "./VimeoPlayer/VimeoPlayer"
+		path: "./VimeoPlayer/VimeoPlayer",
 		icon: <Tv size={16} />,
 	},
 ]
