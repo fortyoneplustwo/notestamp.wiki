@@ -4,18 +4,22 @@ To enable saving of new projects, we need to implement and expose the handles `g
 This handle is called by the main application whenever the user tries to Save a new project. It expects an object containing metadata describing the current state of the media component.
 
 **Parameters**
+
 None
 
 **Returns**
+
 A metadata object describing the current state of the media component. This metadata object essentially has the same properties as the component's `props` object with some values, particularly `src` or `mimetype`, updated depending on the situations outlined below.
 
 ## getMedia
 This handle is executed by the application upon saving a new project.
 
 **Parameters**
+
 None
 
 **Returns**
+
 The media content as an array buffer.
 
 
