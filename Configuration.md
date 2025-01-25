@@ -1,9 +1,9 @@
 Every new media component has to be declared in a configuration file. Its purpose is to make the application aware of the component's existence so that it can be rendered among the available project types to choose from.
 
-### Path
+## Path
  `src/components/MediaRenderer/config.jsx`
 
-### Content
+## Content
 The configuration is defined as an array of objects called `myMediaComponents`. Each object within the array describes a media component's configuration using the following properties.
 
 | Prop | Description | Type |
@@ -15,7 +15,7 @@ The configuration is defined as an array of objects called `myMediaComponents`. 
 
 ***Note**: All properties are required.*
 
-### Example
+## Example
 Say we have implemented a react component in `/src/components/MediaRenderer/media/VimeoPlayer/VimeoPlayer.jsx` to stream videos from Vimeo.
 ```javascript
 import { Tv } from "lucide-react"
